@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCITILSqlite001.ProductosPage"
+             Title="Productos"
+             BackgroundColor="#FFF59D">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="4">
+            <Label Text="CRUD de Productos" FontSize="24" FontAttributes="Bold"
+                   TextColor="#1565C0" HorizontalOptions="Center" />
+
+            <Label Text="Id" TextColor="Black" />
+            <Entry x:Name="txtId" Placeholder="Ingrese el Id" Keyboard="Numeric" BackgroundColor="White" />
+
+            <Label Text="Nombre" TextColor="Black" />
+            <Entry x:Name="txtNombre" Placeholder="Ingrese el Nombre" BackgroundColor="White" />
+
+            <Label Text="Descripción" TextColor="Black" />
+            <Entry x:Name="txtDescripcion" Placeholder="Ingrese la Descripción" BackgroundColor="White" />
+
+            <Label Text="Precio" TextColor="Black" />
+            <Entry x:Name="txtPrecio" Placeholder="Ej.: 1.75" Keyboard="Numeric" BackgroundColor="White" />
+
+            <Label Text="Stock" TextColor="Black" />
+            <Entry x:Name="txtStock" Placeholder="Ingrese el Stock" Keyboard="Numeric" BackgroundColor="White" />
+
+            <Label Text="Categoría" TextColor="Black" />
+            <Picker x:Name="pickerCategoria"
+                    Title="Seleccione la Categoría"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    BackgroundColor="White" />
+
+            <FlexLayout Wrap="Wrap" JustifyContent="Center" Margin="0,8,0,0">
+                <Button x:Name="cmdConsultar" Text="Consultar" Clicked="cmdConsultar_Clicked" Margin="4" BackgroundColor="#1565C0" />
+                <Button x:Name="cmdInsertar" Text="Insertar" Clicked="cmdInsertar_Clicked" Margin="4" BackgroundColor="#2E7D32" />
+                <Button x:Name="cmdActualizar" Text="Actualizar" Clicked="cmdActualizar_Clicked" Margin="4" BackgroundColor="#EF6C00" />
+                <Button x:Name="cmdEliminar" Text="Eliminar" Clicked="cmdEliminar_Clicked" Margin="4" BackgroundColor="#C62828" />
+                <Button x:Name="cmdVolver" Text="Volver" Clicked="cmdVolver_Clicked" Margin="4" BackgroundColor="Gray" />
+            </FlexLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

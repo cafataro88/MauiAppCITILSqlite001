@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:entidades="clr-namespace:MauiAppCITILSqlite001.Entidades"
+             x:Class="MauiAppCITILSqlite001.CategoriasPage"
+             Title="Categorías"
+             BackgroundColor="#FFF59D">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="15" RowSpacing="8">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <Label Text="CRUD de Categorías" FontSize="24" FontAttributes="Bold"
+                   TextColor="#1565C0" HorizontalOptions="Center" />
+
+            <Label Text="Id" TextColor="Black" />
+            <Entry x:Name="txtId" Placeholder="Ingrese el Id" Keyboard="Numeric" BackgroundColor="White" />
+
+            <Label Text="Nombre" TextColor="Black" />
+            <Entry x:Name="txtNombre" Placeholder="Ingrese el Nombre" BackgroundColor="White" />
+
+            <Label Text="Descripción" TextColor="Black" />
+            <Entry x:Name="txtDescripcion" Placeholder="Ingrese la Descripción" BackgroundColor="White" />
+
+            <FlexLayout Wrap="Wrap" JustifyContent="Center" Margin="0,8,0,0">
+                <Button x:Name="cmdConsultar" Text="Consultar" Clicked="cmdConsultar_Clicked" Margin="4" BackgroundColor="#1565C0" />
+                <Button x:Name="cmdInsertar" Text="Insertar" Clicked="cmdInsertar_Clicked" Margin="4" BackgroundColor="#2E7D32" />
+                <Button x:Name="cmdActualizar" Text="Actualizar" Clicked="cmdActualizar_Clicked" Margin="4" BackgroundColor="#EF6C00" />
+                <Button x:Name="cmdEliminar" Text="Eliminar" Clicked="cmdEliminar_Clicked" Margin="4" BackgroundColor="#C62828" />
+                <Button x:Name="cmdLimpiar" Text="Limpiar" Clicked="cmdLimpiar_Clicked" Margin="4" BackgroundColor="Gray" />
+            </FlexLayout>
+
+            <Label Text="Productos de la categoría" FontAttributes="Bold" TextColor="Black" Margin="0,8,0,0" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        x:Name="lstProductos"
+                        SelectionMode="Single"
+                        SelectionChanged="lstProductos_SelectionChanged"
+                        EmptyView="Sin productos para mostrar">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="entidades:Producto">
+                    <Border Stroke="#1565C0" BackgroundColor="White" StrokeShape="RoundRectangle 10" Padding="10" Margin="5">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Nombre}" FontAttributes="Bold" TextColor="#1565C0" />
+                            <Label Text="{Binding Id, StringFormat='Id: {0}'}" TextColor="Black" />
+                            <Label Text="{Binding Precio, StringFormat='Precio: {0:N2}'}" TextColor="Black" />
+                            <Label Text="{Binding Stock, StringFormat='Stock: {0}'}" TextColor="Black" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2"
+                x:Name="cmdNuevoProducto"
+                Text="Nuevo Producto"
+                Clicked="cmdNuevoProducto_Clicked"
+                BackgroundColor="#1565C0"
+                HorizontalOptions="Fill" />
+    </Grid>
+</ContentPage>
